@@ -13,6 +13,8 @@ from otpx.exceptions import otpxKeyIgnored, otpxError
 
 exitevent = threading.Event()
 
+class TOTP(pyotp.TOTP):
+    min_secret_length_bits = 8
 
 class Secret:
     def __init__(self, confline):
@@ -37,7 +39,7 @@ class Secret:
                 raise otpxKeyIgnored
 
             self.secret = v
-            self.algo = pyotp.TOTP(v)
+            self.algo = TOTP(v)
             self.algoname = "totp"
             self.counter = None
 
